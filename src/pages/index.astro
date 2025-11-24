@@ -1,16 +1,208 @@
 ---
+import "../styles/global.css";
+import ExperienceTimeline from "../components/ExperienceTimeline";
+import SkillsShowcase from "../components/SkillsShowcase";
+import portfolio from "../data/portfolio";
 
+const highlightStats = [
+  { label: "Experience", value: "10+ yrs", detail: "Front-end leadership & architecture" },
+  { label: "Performance Wins", value: "40% faster", detail: "Load-time improvements delivered" },
+  { label: "Efficiency", value: "35–60% lift", detail: "Code & workflow optimizations" },
+];
+
+const quickLinks = [
+  { label: "Email", href: `mailto:${portfolio.contact.email}` },
+  { label: "GitHub", href: portfolio.contact.github },
+  { label: "LinkedIn", href: portfolio.contact.linkedin },
+];
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{portfolio.name} · {portfolio.title}</title>
+    <meta name="description" content="Portfolio for Chandan Bose — Senior Software Engineer specializing in front-end performance and architecture." />
+  </head>
+  <body class="relative">
+    <div class="grid-overlay"></div>
+    <div class="orb -left-20 top-10 h-52 w-52 bg-cyan-400/30"></div>
+    <div class="orb right-10 top-20 h-64 w-64 bg-purple-500/30"></div>
+    <div class="orb bottom-10 left-10 h-72 w-72 bg-blue-500/20"></div>
+
+    <main class="relative mx-auto max-w-6xl px-6 py-12 md:py-16 lg:py-20">
+      <section class="glass-panel panel-border backdrop-layer p-6 md:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span class="glow-pill px-4 py-2 text-xs uppercase tracking-[0.2em]">Portfolio · 2025</span>
+          <div class="flex gap-3 text-sm text-white/70">
+            <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.7)]"></span>Open to impactful builds</span>
+            <span class="hidden items-center gap-2 sm:flex"><span class="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(94,240,255,0.7)]"></span>Remote friendly</span>
+          </div>
+        </div>
+        <div class="mt-8 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div class="space-y-5">
+            <p class="section-title">Chandan Bose</p>
+            <h1 class="font-display text-4xl leading-tight md:text-5xl lg:text-6xl">
+              {portfolio.name}
+            </h1>
+            <h2 class="font-display text-2xl text-cyan-100 md:text-3xl">{portfolio.title}</h2>
+            <p class="muted max-w-2xl text-lg leading-relaxed">
+              {portfolio.professional_summary}
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href={quickLinks[0].href} class="glow-pill px-5 py-3 text-sm font-semibold transition hover:scale-105">
+                Let’s talk
+              </a>
+              <a href={quickLinks[1].href} class="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white/80 transition hover:-translate-y-1 hover:border-cyan-300/60 hover:text-white hover:shadow-[0_10px_40px_rgba(94,240,255,0.2)]">
+                GitHub Profile
+              </a>
+              <a href={quickLinks[2].href} class="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white/80 transition hover:-translate-y-1 hover:border-cyan-300/60 hover:text-white hover:shadow-[0_10px_40px_rgba(94,240,255,0.2)]">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="panel-border backdrop-layer rounded-2xl p-6">
+            <div class="grid gap-4 sm:grid-cols-2">
+              {highlightStats.map((stat) => (
+                <div class="glass-panel rounded-xl p-4 text-center transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(94,240,255,0.15)]">
+                  <p class="text-xs uppercase tracking-[0.22em] text-white/60">{stat.label}</p>
+                  <p class="font-display text-3xl text-white">{stat.value}</p>
+                  <p class="text-sm text-white/70">{stat.detail}</p>
+                </div>
+              ))}
+            </div>
+            <div class="mt-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80">
+              <span class="font-semibold text-white">Currently:</span> Leading migrations, performance analytics, and component platforms that keep teams shipping faster.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10 grid gap-8 md:grid-cols-[1.1fr_0.9fr]">
+        <div class="glass-panel panel-border backdrop-layer p-6 md:p-8">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="section-title">Summary</p>
+              <h3 class="font-display text-2xl">Front-end performance and architecture leader</h3>
+            </div>
+            <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white/70">Impact</span>
+          </div>
+          <div class="divider my-6"></div>
+          <div class="grid gap-3 text-white/80">
+            <p>• Technical lead for migrations from React/Next to Astro; built monitoring and saved 240% in tooling cost.</p>
+            <p>• Architected reusable component systems and performance guardrails to keep CWV in the green.</p>
+            <p>• Hands-on mentoring and pairing to uplevel teams on DX, testing, and scalable UI patterns.</p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {portfolio.selected_achievements.map((item) => (
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-white/80 transition hover:-translate-y-[2px] hover:border-cyan-300/50">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div class="glass-panel panel-border backdrop-layer p-6 md:p-8">
+          <p class="section-title">Contact</p>
+          <h3 class="font-display text-2xl">Let’s build something fast</h3>
+          <div class="mt-6 space-y-3 text-white/80">
+            <a class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-cyan-300/50 hover:text-white" href={`tel:${portfolio.contact.phone}`}>
+              <span>Phone</span>
+              <span class="font-display">{portfolio.contact.phone}</span>
+            </a>
+            <a class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-cyan-300/50 hover:text-white" href={`mailto:${portfolio.contact.email}`}>
+              <span>Email</span>
+              <span class="font-display">{portfolio.contact.email}</span>
+            </a>
+            <a class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-cyan-300/50 hover:text-white" href={portfolio.contact.linkedin}>
+              <span>LinkedIn</span>
+              <span class="font-display">Connect</span>
+            </a>
+          </div>
+          <div class="mt-6 rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-4 py-3 text-sm text-cyan-50">
+            <span class="font-semibold text-white">Availability:</span> Consulting, audits, and performance-led builds.
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-12 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="section-title">Experience</p>
+            <h3 class="font-display text-3xl">Shipping resilient, high-speed products</h3>
+          </div>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/70">7 roles · 2015 → Present</span>
+        </div>
+        <ExperienceTimeline client:visible items={portfolio.professional_experience} />
+      </section>
+
+      <section class="mt-12 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="section-title">Tech Stack</p>
+            <h3 class="font-display text-3xl">Full-stack depth with a performance lens</h3>
+          </div>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/70">React · Next · Astro · Node</span>
+        </div>
+        <SkillsShowcase client:load skills={portfolio.core_technical_skills} />
+      </section>
+
+      <section class="mt-12 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="glass-panel panel-border backdrop-layer p-6 md:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="section-title">Selected Achievements</p>
+              <h3 class="font-display text-2xl">Highlights that moved the needle</h3>
+            </div>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/70">Performance & delivery</span>
+          </div>
+          <div class="mt-6 grid gap-4">
+            {portfolio.selected_achievements.map((item, idx) => (
+              <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 text-white/80 transition hover:border-cyan-300/40">
+                <span class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-cyan-300/25 text-xs font-semibold text-cyan-50">
+                  {idx + 1}
+                </span>
+                <p>{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="glass-panel panel-border backdrop-layer p-6 md:p-8">
+          <p class="section-title">Education</p>
+          {portfolio.education.map((edu) => (
+            <div class="mt-4 rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p class="font-display text-xl text-white">{edu.degree}</p>
+              <p class="text-white/80">{edu.branch}</p>
+              <p class="text-sm text-white/60">{edu.institution}</p>
+              <p class="text-sm text-white/50">{edu.location}</p>
+              <p class="mt-2 text-xs uppercase tracking-[0.18em] text-white/60">{edu.duration}</p>
+            </div>
+          ))}
+          <div class="mt-6 rounded-2xl border border-cyan-300/20 bg-gradient-to-br from-cyan-400/15 via-purple-500/10 to-blue-500/10 p-5">
+            <h4 class="font-display text-lg text-white">Performance POV</h4>
+            <p class="mt-2 text-sm text-white/80">
+              CWV-focused builds, Lighthouse & Calibre monitoring, and design systems that balance speed with expression.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs text-white/70">
+              <span class="rounded-full bg-white/10 px-3 py-1">Core Web Vitals</span>
+              <span class="rounded-full bg-white/10 px-3 py-1">Performance Budgets</span>
+              <span class="rounded-full bg-white/10 px-3 py-1">Component Libraries</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mt-14 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-sm text-white/70">
+        <span>Crafted with Astro · React · Tailwind</span>
+        <div class="flex flex-wrap items-center gap-3">
+          {quickLinks.map((link) => (
+            <a class="rounded-full border border-white/10 px-3 py-2 transition hover:border-cyan-300/60 hover:text-white" href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </footer>
+    </main>
+  </body>
 </html>
